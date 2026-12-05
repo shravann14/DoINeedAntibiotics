@@ -9,42 +9,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
+/* Antibiotic Check: dark theme, coral red accent. */
+
 :root {
-  --bg: #f7f4ee;
-  --surface: #ffffff;
-  --surface-2: #efebe3;
-  --ink: #1b2330;
-  --ink-soft: #4a5463;
-  --line: #e1dbcf;
-  --red: #d2382b;
-  --red-soft: #fbe6e3;
-  --green: #1f7a4d;
-  --green-soft: #e2f2e9;
-  --amber: #a86400;
-  --amber-soft: #fbefd9;
-  --shadow: 0 1px 2px rgba(27, 35, 48, .05), 0 8px 24px rgba(27, 35, 48, .07);
+  color-scheme: dark;
+  --bg: #12161d;
+  --surface: #1a2029;
+  --surface-2: #232a35;
+  --ink: #eef1f5;
+  --ink-soft: #a8b1bf;
+  --line: #2e3643;
+  --red: #ff6b5c;
+  --red-soft: #3a1f1d;
+  --green: #5fd39a;
+  --green-soft: #17322a;
+  --amber: #f0b45a;
+  --amber-soft: #3a2c15;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
   --radius: 18px;
   --ease: cubic-bezier(.22, .8, .24, 1);
   --serif: "Fraunces", Georgia, serif;
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12161d;
-    --surface: #1a2029;
-    --surface-2: #232a35;
-    --ink: #eef1f5;
-    --ink-soft: #a8b1bf;
-    --line: #2e3643;
-    --red: #ff6b5c;
-    --red-soft: #3a1f1d;
-    --green: #5fd39a;
-    --green-soft: #17322a;
-    --amber: #f0b45a;
-    --amber-soft: #3a2c15;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
-  }
 }
 
 * { box-sizing: border-box; }
@@ -102,6 +87,7 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(2
 
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; color: var(--red); margin-bottom: .8em; }
 .lead { font-size: 1.12rem; color: var(--ink-soft); max-width: 60ch; }
+.lead strong { color: var(--ink); }
 .hl { position: relative; white-space: nowrap; }
 .hl::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .14em;
@@ -130,14 +116,27 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(2
 /* Home */
 .hero { margin-bottom: 48px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
-.stat {
-  background: var(--surface); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
-  border-left: 5px solid var(--red);
+
+/* Stats: one joined panel split by dividers */
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: var(--shadow); overflow: hidden; margin-bottom: 48px;
 }
-.stat-num { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; line-height: 1; margin-bottom: 10px; }
-.stat-text { font-size: .96rem; color: var(--ink-soft); margin-bottom: 8px; }
-.stat-src { font-size: .78rem; color: var(--ink-soft); opacity: .8; margin: 0; }
+.stat { padding: 28px 26px 24px; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat-num { font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 3.2rem); font-weight: 700; line-height: 1; margin-bottom: 12px; color: var(--ink); }
+.stat-text { font-size: .98rem; color: var(--ink-soft); margin-bottom: 14px; }
+.stat-src {
+  display: inline-block; margin: 0;
+  font-size: .76rem; font-weight: 700; color: var(--red);
+  background: var(--red-soft); padding: 3px 10px; border-radius: 999px;
+}
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr; }
+  .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
+}
+
 .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .path {
   position: relative; text-align: left; cursor: pointer;
@@ -152,9 +151,9 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(2
 .path-text { color: var(--ink-soft); font-size: .95rem; }
 .path-arrow { position: absolute; bottom: 18px; right: 22px; font-size: 1.3rem; transition: transform .25s var(--ease); }
 .path:hover .path-arrow { transform: translateX(6px); }
-@media (max-width: 760px) { .stats, .paths { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .paths { grid-template-columns: 1fr; } }
 
-/* Staggered entrance for items on the active screen */
+/* Staggered entrance */
 .screen.is-active .stat, .screen.is-active .path, .screen.is-active .rule {
   animation: rise .5s var(--ease) both;
 }
@@ -170,7 +169,6 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(2
   background: var(--surface); border-radius: 24px; box-shadow: var(--shadow);
   overflow: hidden;
 }
-.panel-head { padding: 0; }
 .progress { height: 6px; background: var(--surface-2); }
 .progress-bar { height: 100%; width: 0; background: var(--red); border-radius: 0 4px 4px 0; transition: width .45s var(--ease); }
 .stage { padding: clamp(24px, 5vw, 44px); min-height: 360px; }
@@ -256,9 +254,7 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(2
 .verdict.is-wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); animation: shake .4s; }
 .verdict.is-faded { opacity: .4; }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-.reveal {
-  display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease);
-}
+.reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
 .reveal.is-open { grid-template-rows: 1fr; }
 .reveal > div { overflow: hidden; }
 .reveal-inner { padding: 4px 0 8px; }
@@ -278,14 +274,14 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(2
 /* Before you buy */
 .buy-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; margin-bottom: 40px; }
 .pack { margin: 0; text-align: center; }
-.pack svg { width: 100%; max-width: 280px; filter: drop-shadow(0 10px 20px rgba(0,0,0,.12)); }
+.pack svg { width: 100%; max-width: 280px; filter: drop-shadow(0 10px 20px rgba(0,0,0,.35)); }
 .pack-body { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.pills ellipse { fill: var(--surface-2); stroke: var(--line); stroke-width: 2; }
 .pack-rx { fill: var(--red); font-family: var(--serif); font-weight: 700; font-size: 26px; }
 .pack-box { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 420; stroke-dashoffset: 420; }
 .screen.is-active .pack-box { animation: trace 1s .3s var(--ease) forwards; }
 @keyframes trace { to { stroke-dashoffset: 0; } }
 .pack-text rect { fill: var(--ink-soft); opacity: .35; }
-.pills ellipse { fill: var(--surface-2); stroke: var(--line); stroke-width: 2; }
 .pack figcaption { font-size: .9rem; color: var(--ink-soft); margin-top: 8px; }
 @media (max-width: 760px) { .buy-top { grid-template-columns: 1fr; } }
 
@@ -783,11 +779,17 @@ function advance(step, index) {
   else showResult(decide());
 }
 
+// Only count the fever answer if fever is still one of the chosen symptoms
+// (someone could answer it, go back, and untick fever).
+function hasLongFever() {
+  return (answers.symptoms || []).includes("fever") && answers.feverDays === "yes";
+}
+
 function decide() {
   const warn = answers.warning || [];
   if (warn.length > 0) return "doctor";
   if (answers.duration === "long" || answers.duration === "worse") return "doctor";
-  if (answers.feverDays === "yes") return "doctor";
+  if (hasLongFever()) return "doctor";
   return "viral";
 }
 
@@ -796,7 +798,7 @@ function doctorReasons() {
   (answers.warning || []).forEach((v) => warningLabels[v] && reasons.push(warningLabels[v]));
   if (answers.duration === "long") reasons.push("Symptoms have lasted more than a week.");
   if (answers.duration === "worse") reasons.push("Symptoms got better, then worse again. This can mean a second infection.");
-  if (answers.feverDays === "yes") reasons.push("A fever has lasted 3 days or more.");
+  if (hasLongFever()) reasons.push("A fever has lasted 3 days or more.");
   return reasons;
 }
 
