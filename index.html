@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do I Need Antibiotics?</title>
+  <meta name="description" content="A quick, interactive guide to when antibiotics help, when they don't, and what to know before you buy them in India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --surface-2: #efebe3;
+  --ink: #1b2330;
+  --ink-soft: #4a5463;
+  --line: #e1dbcf;
+  --red: #d2382b;
+  --red-soft: #fbe6e3;
+  --green: #1f7a4d;
+  --green-soft: #e2f2e9;
+  --amber: #a86400;
+  --amber-soft: #fbefd9;
+  --shadow: 0 1px 2px rgba(27, 35, 48, .05), 0 8px 24px rgba(27, 35, 48, .07);
+  --radius: 18px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12161d;
+    --surface: #1a2029;
+    --surface-2: #232a35;
+    --ink: #eef1f5;
+    --ink-soft: #a8b1bf;
+    --line: #2e3643;
+    --red: #ff6b5c;
+    --red-soft: #3a1f1d;
+    --green: #5fd39a;
+    --green-soft: #17322a;
+    --amber: #f0b45a;
+    --amber-soft: #3a2c15;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+button { font: inherit; color: inherit; }
+a { color: var(--red); }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); letter-spacing: -.01em; }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  background: none; border: 0; cursor: pointer; padding: 4px 0;
+  font-weight: 700; font-size: 1rem;
+}
+.brand-line { width: 5px; height: 22px; border-radius: 3px; background: var(--red); }
+.nav { display: flex; gap: 4px; }
+.nav button {
+  background: none; border: 0; cursor: pointer;
+  padding: 8px 12px; border-radius: 999px; font-size: .92rem; color: var(--ink-soft);
+  transition: background .2s, color .2s;
+}
+.nav button:hover, .nav button.is-current { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 640px) { .nav { display: none; } }
+
+/* Screens */
+main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(28px, 6vw, 64px) 16px; }
+.screen { opacity: 0; transform: translateY(14px); transition: opacity .32s var(--ease), transform .32s var(--ease); }
+.screen.is-active { opacity: 1; transform: none; }
+.screen.is-leaving { opacity: 0; transform: translateY(-10px); }
+
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; color: var(--red); margin-bottom: .8em; }
+.lead { font-size: 1.12rem; color: var(--ink-soft); max-width: 60ch; }
+.hl { position: relative; white-space: nowrap; }
+.hl::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .14em;
+  background: var(--red); border-radius: 4px;
+  transform: scaleX(0); transform-origin: left;
+  animation: draw .8s .35s var(--ease) forwards;
+}
+@keyframes draw { to { transform: scaleX(1); } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 22px; border-radius: 999px; border: 1.5px solid transparent;
+  font-weight: 700; cursor: pointer;
+  transition: transform .18s var(--ease), background .2s, box-shadow .2s, opacity .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-primary { background: var(--ink); color: var(--bg); box-shadow: var(--shadow); }
+.btn-ghost { background: transparent; border-color: var(--line); }
+.btn-ghost:hover { background: var(--surface); }
+.btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.link { background: none; border: 0; padding: 0; color: var(--red); text-decoration: underline; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 8px; }
+
+/* Home */
+.hero { margin-bottom: 48px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+.stat {
+  background: var(--surface); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+  border-left: 5px solid var(--red);
+}
+.stat-num { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; line-height: 1; margin-bottom: 10px; }
+.stat-text { font-size: .96rem; color: var(--ink-soft); margin-bottom: 8px; }
+.stat-src { font-size: .78rem; color: var(--ink-soft); opacity: .8; margin: 0; }
+.paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.path {
+  position: relative; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 22px 48px;
+  transition: transform .25s var(--ease), box-shadow .25s, border-color .25s;
+}
+.path:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+.path-num { font-size: .8rem; font-weight: 700; color: var(--red); }
+.path-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
+.path-text { color: var(--ink-soft); font-size: .95rem; }
+.path-arrow { position: absolute; bottom: 18px; right: 22px; font-size: 1.3rem; transition: transform .25s var(--ease); }
+.path:hover .path-arrow { transform: translateX(6px); }
+@media (max-width: 760px) { .stats, .paths { grid-template-columns: 1fr; } }
+
+/* Staggered entrance for items on the active screen */
+.screen.is-active .stat, .screen.is-active .path, .screen.is-active .rule {
+  animation: rise .5s var(--ease) both;
+}
+.screen.is-active :is(.stat, .path, .rule):nth-child(2) { animation-delay: .07s; }
+.screen.is-active :is(.stat, .path, .rule):nth-child(3) { animation-delay: .14s; }
+.screen.is-active .rule:nth-child(4) { animation-delay: .21s; }
+.screen.is-active .rule:nth-child(5) { animation-delay: .28s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Panel used by the check and quiz */
+.panel {
+  max-width: 680px; margin: 0 auto;
+  background: var(--surface); border-radius: 24px; box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.panel-head { padding: 0; }
+.progress { height: 6px; background: var(--surface-2); }
+.progress-bar { height: 100%; width: 0; background: var(--red); border-radius: 0 4px 4px 0; transition: width .45s var(--ease); }
+.stage { padding: clamp(24px, 5vw, 44px); min-height: 360px; }
+.stage.leave-fwd { animation: leaveFwd .2s ease-in forwards; }
+.stage.leave-back { animation: leaveBack .2s ease-in forwards; }
+.stage.enter-fwd { animation: enterFwd .38s var(--ease) both; }
+.stage.enter-back { animation: enterBack .38s var(--ease) both; }
+@keyframes leaveFwd { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes leaveBack { to { opacity: 0; transform: translateX(24px); } }
+@keyframes enterFwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes enterBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+.step-count { font-size: .85rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 10px; }
+.question { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 6px; }
+.hint { color: var(--ink-soft); margin-bottom: 22px; }
+
+.options { display: grid; gap: 10px; margin-bottom: 26px; }
+.option {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  text-align: left; cursor: pointer;
+  padding: 16px 18px; border-radius: 14px;
+  background: var(--bg); border: 1.5px solid var(--line);
+  transition: border-color .2s, background .2s, transform .15s var(--ease);
+  animation: rise .4s var(--ease) both;
+}
+.option:hover { border-color: var(--ink-soft); }
+.option:active { transform: scale(.99); }
+.option[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); }
+.tick {
+  flex: none; width: 22px; height: 22px; border-radius: 7px;
+  border: 1.5px solid var(--ink-soft); display: grid; place-items: center;
+  transition: background .2s, border-color .2s;
+}
+.option.single .tick { border-radius: 50%; }
+.option[aria-pressed="true"] .tick { background: var(--red); border-color: var(--red); }
+.tick svg { width: 13px; height: 13px; stroke: #fff; stroke-width: 3; fill: none; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .25s var(--ease); }
+.option[aria-pressed="true"] .tick svg { opacity: 1; transform: none; }
+.option-none { border-style: dashed; }
+
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back { background: none; border: 0; cursor: pointer; color: var(--ink-soft); padding: 8px 0; font-weight: 500; }
+.back:hover { color: var(--ink); }
+
+/* Results */
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; margin-bottom: 14px;
+}
+.badge-viral { background: var(--green-soft); color: var(--green); }
+.badge-doctor { background: var(--amber-soft); color: var(--amber); }
+.badge-urgent { background: var(--red-soft); color: var(--red); }
+.result-title { font-family: var(--serif); font-size: clamp(1.7rem, 4.5vw, 2.3rem); }
+.big-no {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--green-soft); border-radius: 14px; padding: 16px 18px; margin: 18px 0 22px;
+}
+.big-no strong { display: block; font-size: 1.05rem; }
+.big-no p { margin: 0; color: var(--ink-soft); }
+.result-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+.result-list li {
+  display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bg);
+  animation: rise .4s var(--ease) both;
+}
+.result-list li::before { content: ""; flex: none; width: 4px; border-radius: 2px; background: var(--red); }
+.result-list.good li::before { background: var(--green); }
+.subhead { font-size: 1rem; font-family: var(--sans); font-weight: 700; margin: 6px 0 10px; }
+.note { font-size: .92rem; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 16px; margin-top: 8px; }
+
+/* Quiz */
+.statement {
+  font-family: var(--serif); font-size: clamp(1.45rem, 4vw, 1.95rem); line-height: 1.3;
+  margin: 8px 0 28px;
+}
+.verdicts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.verdict {
+  padding: 18px; border-radius: 14px; cursor: pointer; font-weight: 700; font-size: 1.1rem;
+  background: var(--bg); border: 1.5px solid var(--line);
+  transition: transform .15s var(--ease), border-color .2s, background .2s, opacity .3s;
+}
+.verdict:hover:not(:disabled) { border-color: var(--ink-soft); transform: translateY(-2px); }
+.verdict:disabled { cursor: default; }
+.verdict.is-right { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.verdict.is-wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); animation: shake .4s; }
+.verdict.is-faded { opacity: .4; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.reveal {
+  display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease);
+}
+.reveal.is-open { grid-template-rows: 1fr; }
+.reveal > div { overflow: hidden; }
+.reveal-inner { padding: 4px 0 8px; }
+.reveal-head { font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+.reveal-stat {
+  margin: 14px 0; padding: 14px 16px; border-radius: 12px; background: var(--bg);
+  border-left: 4px solid var(--red); font-size: .98rem;
+}
+.reveal-stat small { display: block; color: var(--ink-soft); margin-top: 4px; }
+.score-ring { width: 140px; height: 140px; margin: 0 auto 18px; display: block; }
+.score-ring .track { stroke: var(--surface-2); }
+.score-ring .fill { stroke: var(--red); stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease); }
+.score-ring text { fill: var(--ink); font-family: var(--serif); font-weight: 700; font-size: 28px; }
+.center { text-align: center; }
+.center .actions { justify-content: center; }
+
+/* Before you buy */
+.buy-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; margin-bottom: 40px; }
+.pack { margin: 0; text-align: center; }
+.pack svg { width: 100%; max-width: 280px; filter: drop-shadow(0 10px 20px rgba(0,0,0,.12)); }
+.pack-body { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.pack-rx { fill: var(--red); font-family: var(--serif); font-weight: 700; font-size: 26px; }
+.pack-box { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 420; stroke-dashoffset: 420; }
+.screen.is-active .pack-box { animation: trace 1s .3s var(--ease) forwards; }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+.pack-text rect { fill: var(--ink-soft); opacity: .35; }
+.pills ellipse { fill: var(--surface-2); stroke: var(--line); stroke-width: 2; }
+.pack figcaption { font-size: .9rem; color: var(--ink-soft); margin-top: 8px; }
+@media (max-width: 760px) { .buy-top { grid-template-columns: 1fr; } }
+
+.rules { list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 12px; }
+.rule {
+  display: flex; gap: 18px; align-items: flex-start;
+  background: var(--surface); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
+}
+.rule h3 { margin-bottom: .3em; }
+.rule p { margin: 0; color: var(--ink-soft); }
+.rule-num {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700;
+  background: var(--red-soft); color: var(--red);
+}
+.why { background: var(--ink); color: var(--bg); border-radius: 24px; padding: clamp(24px, 5vw, 40px); }
+.why h3 { font-size: 1.6rem; }
+.why p { opacity: .85; max-width: 65ch; }
+.why .btn-primary { background: var(--bg); color: var(--ink); }
+.why .btn-ghost { border-color: color-mix(in srgb, var(--bg) 35%, transparent); color: var(--bg); }
+.why .btn-ghost:hover { background: color-mix(in srgb, var(--bg) 12%, transparent); }
+.why-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+/* Sources */
+.sources { padding-left: 1.2em; margin: 0 0 28px; display: grid; gap: 10px; }
+
+.disclaimer { max-width: 680px; margin: 18px auto 0; font-size: .85rem; color: var(--ink-soft); text-align: center; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--line); padding: 22px 16px; text-align: center; font-size: .85rem; color: var(--ink-soft); }
+.footer p { margin: 0 0 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-go="home" aria-label="Go to home">
+      <span class="brand-line" aria-hidden="true"></span>
+      <span>Antibiotic Check</span>
+    </button>
+    <nav class="nav" aria-label="Main">
+      <button data-go="check">Symptom check</button>
+      <button data-go="quiz">Myth or fact</button>
+      <button data-go="buy">Before you buy</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- HOME -->
+    <section class="screen is-active" id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <p class="eyebrow">A 2-minute guide for families in India</p>
+        <h1 id="home-title">Do I need <span class="hl">antibiotics?</span></h1>
+        <p class="lead">Most coughs, colds and fevers get better without them. Find out when antibiotics help, when they don't, and what to check before you buy any.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-go="check">Start the symptom check</button>
+          <button class="btn btn-ghost" data-go="quiz">Test what you know</button>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Key facts">
+        <article class="stat">
+          <p class="stat-num"><span data-count="75">0</span>%</p>
+          <p class="stat-text">of Indians surveyed by the WHO thought antibiotics can treat colds and flu.</p>
+          <p class="stat-src">WHO, 2015</p>
+        </article>
+        <article class="stat">
+          <p class="stat-num"><span data-count="67">0</span>%</p>
+          <p class="stat-text">of pharmacies in a Bangalore study sold antibiotics without a prescription.</p>
+          <p class="stat-src">Shet et al., 2015</p>
+        </article>
+        <article class="stat">
+          <p class="stat-num"><span data-count="39">0</span>M</p>
+          <p class="stat-text">deaths forecast worldwide from antibiotic resistance between 2025 and 2050.</p>
+          <p class="stat-src">GRAM study, The Lancet, 2024</p>
+        </article>
+      </div>
+
+      <div class="paths">
+        <button class="path" data-go="check">
+          <span class="path-num">01</span>
+          <span class="path-title">Symptom check</span>
+          <span class="path-text">Answer a few questions and see what usually helps, or when to see a doctor.</span>
+          <span class="path-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+        <button class="path" data-go="quiz">
+          <span class="path-num">02</span>
+          <span class="path-title">Myth or fact</span>
+          <span class="path-text">Six quick statements. Most people get at least one wrong.</span>
+          <span class="path-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+        <button class="path" data-go="buy">
+          <span class="path-num">03</span>
+          <span class="path-title">Before you buy</span>
+          <span class="path-text">How to tell if a medicine needs a prescription, and the rules that keep antibiotics working.</span>
+          <span class="path-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SYMPTOM CHECK -->
+    <section class="screen" id="check" aria-labelledby="check-title" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="check-title" class="sr-only">Symptom check</h2>
+          <div class="progress" aria-hidden="true"><div class="progress-bar" id="check-progress"></div></div>
+        </div>
+        <div class="stage" id="check-stage" aria-live="polite"></div>
+      </div>
+      <p class="disclaimer">This tool is for education only and does not diagnose anything. If you're worried, see a doctor.</p>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="screen" id="quiz" aria-labelledby="quiz-title" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="quiz-title" class="sr-only">Myth or fact</h2>
+          <div class="progress" aria-hidden="true"><div class="progress-bar" id="quiz-progress"></div></div>
+        </div>
+        <div class="stage" id="quiz-stage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- BEFORE YOU BUY -->
+    <section class="screen" id="buy" aria-labelledby="buy-title" hidden>
+      <div class="buy-top">
+        <div>
+          <p class="eyebrow">Before you buy</p>
+          <h2 id="buy-title">Look for Rx and the red box</h2>
+          <p class="lead">Antibiotics in India must carry the symbol <strong>Rx</strong> and a warning inside a red box, usually saying the medicine is not to be sold by retail without the prescription of a registered medical practitioner. The problem is that the text is tiny and easy to miss. If you see Rx or a red box, it needs a prescription.</p>
+          <p class="lead">India also ran a Red Line campaign, adding a red vertical line to some packs, but not every pack has it. In one Kerala hospital study, none of the 100 patients asked knew what the red line meant.</p>
+        </div>
+        <figure class="pack" aria-label="Illustration of a medicine strip with an Rx symbol and a small red warning box">
+          <svg viewBox="0 0 240 150" role="img" aria-hidden="true">
+            <rect x="4" y="4" width="232" height="142" rx="14" class="pack-body"/>
+            <g class="pills">
+              <ellipse cx="64" cy="44" rx="20" ry="12"/><ellipse cx="114" cy="44" rx="20" ry="12"/><ellipse cx="164" cy="44" rx="20" ry="12"/>
+            </g>
+            <text x="16" y="110" class="pack-rx">Rx</text>
+            <rect x="62" y="80" width="156" height="44" rx="3" class="pack-box"/>
+            <g class="pack-text">
+              <rect x="70" y="88" width="138" height="4" rx="2"/>
+              <rect x="70" y="97" width="128" height="4" rx="2"/>
+              <rect x="70" y="106" width="140" height="4" rx="2"/>
+              <rect x="70" y="115" width="96" height="4" rx="2"/>
+            </g>
+          </svg>
+          <figcaption>Rx plus a red warning box means prescription only.</figcaption>
+        </figure>
+      </div>
+
+      <ol class="rules">
+        <li class="rule">
+          <span class="rule-num">1</span>
+          <div><h3>Get a prescription first</h3><p>Antibiotics only work on bacteria. A doctor can tell whether you actually need one, and which one.</p></div>
+        </li>
+        <li class="rule">
+          <span class="rule-num">2</span>
+          <div><h3>Take it exactly as prescribed</h3><p>Use the dose and number of days your doctor gives you. Don't stop early just because you feel better unless your doctor says so.</p></div>
+        </li>
+        <li class="rule">
+          <span class="rule-num">3</span>
+          <div><h3>Never use leftovers</h3><p>Old tablets may be the wrong drug, the wrong dose, or past their expiry. Return unused ones to a pharmacy.</p></div>
+        </li>
+        <li class="rule">
+          <span class="rule-num">4</span>
+          <div><h3>Don't share between children</h3><p>An antibiotic that was prescribed for a sibling, a friend's child or a relative is not proof that your child needs it too.</p></div>
+        </li>
+        <li class="rule">
+          <span class="rule-num">5</span>
+          <div><h3>Ask questions</h3><p>If a pharmacist offers an antibiotic for a cold, ask whether it's really needed. Asking is how habits change.</p></div>
+        </li>
+      </ol>
+
+      <div class="why">
+        <h3>Why it matters</h3>
+        <p>Every time an antibiotic is taken when it isn't needed, the bacteria in your body get a chance to adapt. Over time some become resistant, which means infections that used to be easy to treat stop responding to the usual medicines. South Asia, including India, is forecast to carry the highest burden of deaths from resistant infections in the world.</p>
+        <div class="why-actions">
+          <button class="btn btn-primary" data-go="check">Try the symptom check</button>
+          <button class="btn btn-ghost" data-go="sources">See sources</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="screen" id="sources" aria-labelledby="sources-title" hidden>
+      <p class="eyebrow">Sources</p>
+      <h2 id="sources-title">Where these facts come from</h2>
+      <ul class="sources">
+        <li><a href="https://www.who.int/news/item/16-11-2015-who-multi-country-survey-reveals-widespread-public-misunderstanding-about-antibiotic-resistance" target="_blank" rel="noopener">WHO multi-country survey on antibiotic resistance (2015)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4676185" target="_blank" rel="noopener">Shet et al., Pharmacy-based dispensing of antimicrobial agents without prescription in India (2015)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9480811" target="_blank" rel="noopener">Mathew et al., The role of Schedule H1 and Red Line campaign in improving antibiotic use in India (2022)</a></li>
+        <li><a href="https://www.biospectrumindia.com/article/pdf/10912" target="_blank" rel="noopener">BioSpectrum, High-risk drugs packs must carry prominent warnings (2018), on the red warning box labelling rule</a></li>
+        <li><a href="https://radar.brookes.ac.uk/radar/items/750ec659-d2a9-49e5-beb6-2b0c5fc6a3fb/1" target="_blank" rel="noopener">Almeida Santimano and Foxcroft, Survey of higher secondary school students in Goa (2016)</a></li>
+        <li><a href="https://www.ox.ac.uk/news/2024-09-17-antibiotic-resistance-has-claimed-least-one-million-lives-each-year-1990" target="_blank" rel="noopener">University of Oxford, GRAM study forecast of deaths from antibiotic resistance (2024)</a></li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance" target="_blank" rel="noopener">WHO fact sheet: Antimicrobial resistance</a></li>
+        <li>Interview with a pharmacist in Pune (2026)</li>
+      </ul>
+      <button class="btn btn-ghost" data-go="home">Back to home</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made by Shravan for the GOA Medical Problem Solving Capstone.</p>
+    <p>For education only. This is not medical advice. Always follow your doctor's guidance. <button class="link" data-go="sources">Sources</button></p>
+  </footer>
+
+  <script>
+// Antibiotic Check: screens, symptom check, and myth-or-fact quiz.
+// Plain JavaScript, no libraries needed.
+
+const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SWAP_MS = motionOK ? 200 : 0;
+const SCREEN_MS = motionOK ? 260 : 0;
+
+const TICK = '<span class="tick"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>';
+
+/* ---------- Screen navigation ---------- */
+
+let switching = false;
+
+function show(id) {
+  const current = document.querySelector(".screen.is-active");
+  const next = document.getElementById(id);
+  if (!next || switching) return;
+
+  // Restart flows when you open them
+  if (id === "check") startCheck();
+  if (id === "quiz") startQuiz();
+  if (current === next) return;
+
+  switching = true;
+  if (current) {
+    current.classList.add("is-leaving");
+    current.classList.remove("is-active");
+  }
+
+  setTimeout(() => {
+    if (current) {
+      current.hidden = true;
+      current.classList.remove("is-leaving");
+    }
+    next.hidden = false;
+    void next.offsetWidth; // let the browser register the start state
+    next.classList.add("is-active");
+    window.scrollTo({ top: 0, behavior: motionOK ? "smooth" : "auto" });
+    if (id === "home") runCounters();
+    updateNav(id);
+    switching = false;
+  }, current ? SCREEN_MS : 0);
+}
+
+function updateNav(id) {
+  document.querySelectorAll(".nav button").forEach((b) => {
+    b.classList.toggle("is-current", b.dataset.go === id);
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const target = e.target.closest("[data-go]");
+  if (target) show(target.dataset.go);
+});
+
+/* ---------- Count-up numbers on the home screen ---------- */
+
+function runCounters() {
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const end = Number(el.dataset.count);
+    if (!motionOK) { el.textContent = end; return; }
+    const start = performance.now();
+    const duration = 1100;
+    function tick(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(end * eased);
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ---------- Stage swapping (slide transitions inside a panel) ---------- */
+
+function swap(stage, html, dir = "fwd", after) {
+  stage.classList.remove("enter-fwd", "enter-back");
+  stage.classList.add(dir === "back" ? "leave-back" : "leave-fwd");
+  setTimeout(() => {
+    stage.innerHTML = html;
+    stage.classList.remove("leave-fwd", "leave-back");
+    void stage.offsetWidth;
+    stage.classList.add(dir === "back" ? "enter-back" : "enter-fwd");
+    if (after) after();
+    const focusTarget = stage.querySelector("h3, .question, .statement, .result-title");
+    if (focusTarget) { focusTarget.setAttribute("tabindex", "-1"); focusTarget.focus({ preventScroll: true }); }
+  }, SWAP_MS);
+}
+
+function stagger(stage, selector) {
+  stage.querySelectorAll(selector).forEach((el, i) => {
+    el.style.animationDelay = `${i * 0.05}s`;
+  });
+}
+
+/* ---------- Symptom check ---------- */
+
+const steps = [
+  {
+    id: "who",
+    question: "Who is this for?",
+    hint: "Babies need extra care, so we ask this first.",
+    type: "single",
+    options: [
+      { v: "baby", label: "A baby under 3 months old" },
+      { v: "child", label: "A child" },
+      { v: "adult", label: "A teenager or adult" },
+    ],
+  },
+  {
+    id: "warning",
+    question: "Is any of this happening?",
+    hint: "Select all that apply.",
+    type: "multi",
+    none: "None of these",
+    options: [
+      { v: "breathing", label: "Struggling to breathe", urgent: true },
+      { v: "drowsy", label: "Very drowsy, confused or hard to wake up", urgent: true },
+      { v: "neck", label: "A stiff neck, or a rash that doesn't fade when you press a glass on it", urgent: true },
+      { v: "blood", label: "Blood in stool or vomit" },
+      { v: "urine", label: "Pain or burning when peeing" },
+      { v: "ear", label: "Bad ear pain" },
+      { v: "dry", label: "Signs of dehydration, like very little pee or feeling dizzy" },
+    ],
+  },
+  {
+    id: "symptoms",
+    question: "What are the main symptoms?",
+    hint: "Select all that apply.",
+    type: "multi",
+    options: [
+      { v: "nose", label: "Runny or blocked nose" },
+      { v: "throat", label: "Sore throat" },
+      { v: "cough", label: "Cough" },
+      { v: "fever", label: "Fever" },
+      { v: "aches", label: "Body aches or headache" },
+      { v: "tummy", label: "Diarrhoea or vomiting" },
+    ],
+  },
+  {
+    id: "duration",
+    question: "How long has it been going on?",
+    hint: "",
+    type: "single",
+    options: [
+      { v: "short", label: "Less than 3 days" },
+      { v: "mid", label: "3 to 7 days" },
+      { v: "long", label: "More than a week" },
+      { v: "worse", label: "It was getting better, then got worse again" },
+    ],
+  },
+  {
+    id: "feverDays",
+    question: "Has the fever lasted 3 days or more?",
+    hint: "",
+    type: "single",
+    showIf: (a) => (a.symptoms || []).includes("fever"),
+    options: [
+      { v: "yes", label: "Yes" },
+      { v: "no", label: "No" },
+    ],
+  },
+];
+
+const warningLabels = {
+  blood: "There is blood in stool or vomit.",
+  urine: "Pain or burning when peeing can be a urine infection, which may need testing.",
+  ear: "Bad ear pain should be checked, especially in children.",
+  dry: "Signs of dehydration need checking, especially in children.",
+};
+
+let answers = {};
+let history = [];
+
+function visibleSteps() {
+  return steps.filter((s) => !s.showIf || s.showIf(answers));
+}
+
+function startCheck() {
+  answers = {};
+  history = [];
+  const stage = document.getElementById("check-stage");
+  stage.innerHTML = "";
+  renderStep(0, "fwd");
+}
+
+function setCheckProgress(fraction) {
+  document.getElementById("check-progress").style.width = `${Math.round(fraction * 100)}%`;
+}
+
+function renderStep(index, dir) {
+  const list = visibleSteps();
+  const step = list[index];
+  const stage = document.getElementById("check-stage");
+  setCheckProgress(index / (list.length + 1));
+
+  const chosen = answers[step.id];
+  const isMulti = step.type === "multi";
+  const pressed = (v) =>
+    isMulti ? (chosen || []).includes(v) : chosen === v;
+
+  const optionsHtml = step.options
+    .map((o) => `<button class="option ${isMulti ? "" : "single"}" data-v="${o.v}" aria-pressed="${pressed(o.v)}">${TICK}<span>${o.label}</span></button>`)
+    .join("");
+  const noneHtml = step.none
+    ? `<button class="option option-none" data-v="none" aria-pressed="${Array.isArray(chosen) && chosen.length === 0 && chosen.none === true}">${TICK}<span>${step.none}</span></button>`
+    : "";
+
+  const html = `
+    <p class="step-count">Question ${index + 1} of ${list.length}</p>
+    <p class="question">${step.question}</p>
+    ${step.hint ? `<p class="hint">${step.hint}</p>` : '<div style="height:14px"></div>'}
+    <div class="options">${optionsHtml}${noneHtml}</div>
+    <div class="actions">
+      ${index > 0 ? '<button class="back" data-act="back">&larr; Back</button>' : '<button class="back" data-go="home">&larr; Home</button>'}
+      ${isMulti ? '<button class="btn btn-primary" data-act="next" disabled>Continue</button>' : ""}
+    </div>`;
+
+  swap(stage, html, dir, () => {
+    stagger(stage, ".option");
+    bindStep(stage, step, index);
+  });
+}
+
+function bindStep(stage, step, index) {
+  const nextBtn = stage.querySelector('[data-act="next"]');
+  const backBtn = stage.querySelector('[data-act="back"]');
+  const isMulti = step.type === "multi";
+
+  if (isMulti) {
+    let picked = new Set(answers[step.id] || []);
+    let none = answers[step.id] && answers[step.id].none === true;
+    const sync = () => {
+      stage.querySelectorAll(".option").forEach((b) => {
+        const v = b.dataset.v;
+        b.setAttribute("aria-pressed", v === "none" ? String(none) : String(picked.has(v)));
+      });
+      nextBtn.disabled = !(none || picked.size > 0);
+    };
+    sync();
+    stage.querySelectorAll(".option").forEach((b) => {
+      b.addEventListener("click", () => {
+        const v = b.dataset.v;
+        if (v === "none") { none = !none; if (none) picked.clear(); }
+        else { none = false; picked.has(v) ? picked.delete(v) : picked.add(v); }
+        sync();
+      });
+    });
+    nextBtn.addEventListener("click", () => {
+      const value = [...picked];
+      if (none) value.none = true;
+      answers[step.id] = value;
+      advance(step, index);
+    });
+  } else {
+    stage.querySelectorAll(".option").forEach((b) => {
+      b.addEventListener("click", () => {
+        stage.querySelectorAll(".option").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        answers[step.id] = b.dataset.v;
+        // short pause so the tick animation is visible
+        setTimeout(() => advance(step, index), motionOK ? 260 : 0);
+      });
+    });
+  }
+
+  if (backBtn) {
+    backBtn.addEventListener("click", () => renderStep(index - 1, "back"));
+  }
+}
+
+function advance(step, index) {
+  // Some answers end the check early
+  if (step.id === "who" && answers.who === "baby") return showResult("baby");
+  if (step.id === "warning") {
+    const picked = answers.warning || [];
+    const urgent = steps[1].options.filter((o) => o.urgent).map((o) => o.v);
+    if (picked.some((v) => urgent.includes(v))) return showResult("urgent");
+  }
+
+  const list = visibleSteps();
+  if (index + 1 < list.length) renderStep(index + 1, "fwd");
+  else showResult(decide());
+}
+
+function decide() {
+  const warn = answers.warning || [];
+  if (warn.length > 0) return "doctor";
+  if (answers.duration === "long" || answers.duration === "worse") return "doctor";
+  if (answers.feverDays === "yes") return "doctor";
+  return "viral";
+}
+
+function doctorReasons() {
+  const reasons = [];
+  (answers.warning || []).forEach((v) => warningLabels[v] && reasons.push(warningLabels[v]));
+  if (answers.duration === "long") reasons.push("Symptoms have lasted more than a week.");
+  if (answers.duration === "worse") reasons.push("Symptoms got better, then worse again. This can mean a second infection.");
+  if (answers.feverDays === "yes") reasons.push("A fever has lasted 3 days or more.");
+  return reasons;
+}
+
+function helpTips() {
+  const s = answers.symptoms || [];
+  const tips = ["Rest, and drink plenty of water and warm fluids."];
+  if (s.includes("fever") || s.includes("aches") || s.includes("throat")) {
+    tips.push("Paracetamol can ease fever, aches and a sore throat. Follow the dose on the pack, and ask a pharmacist for a child's dose by weight.");
+  }
+  if (s.includes("cough")) tips.push("A spoon of honey in warm water can soothe a cough. Never give honey to a baby under 1 year.");
+  if (s.includes("throat")) tips.push("Gargling with warm salt water can help a sore throat (for older children and adults).");
+  if (s.includes("nose")) tips.push("Steam from a bowl of hot water or a hot shower can help a blocked nose.");
+  if (s.includes("tummy")) tips.push("Use ORS (oral rehydration salts) in small, frequent sips to replace lost fluids.");
+  return tips;
+}
+
+const childNote = () =>
+  answers.who === "child"
+    ? '<p class="note">Never give a child antibiotics that were prescribed for a sibling, a friend or a relative, even if the symptoms look the same.</p>'
+    : "";
+
+function showResult(kind) {
+  const stage = document.getElementById("check-stage");
+  setCheckProgress(1);
+  let html = "";
+
+  if (kind === "urgent") {
+    html = `
+      <span class="badge badge-urgent">Urgent</span>
+      <p class="result-title">Get medical help now</p>
+      <p>These can be signs of a serious illness. Go to the nearest hospital emergency department, or call <strong>112</strong> or <strong>108</strong> for an ambulance.</p>
+      <p>Don't wait to see if it gets better, and don't try to treat it with medicine from a pharmacy first.</p>`;
+  } else if (kind === "baby") {
+    html = `
+      <span class="badge badge-doctor">See a doctor</span>
+      <p class="result-title">Babies under 3 months should see a doctor</p>
+      <p>A young baby's immune system is still developing, so any fever or illness should be checked by a doctor the same day. If the baby is struggling to breathe, very drowsy or won't feed, go to a hospital straight away.</p>
+      <p class="note">Never give a baby antibiotics or other medicines without a doctor's advice.</p>`;
+  } else if (kind === "doctor") {
+    const reasons = doctorReasons().map((r) => `<li>${r}</li>`).join("");
+    html = `
+      <span class="badge badge-doctor">See a doctor</span>
+      <p class="result-title">This is worth getting checked</p>
+      <p class="subhead">Why</p>
+      <ul class="result-list">${reasons}</ul>
+      <p>Some of these can be bacterial infections that do need antibiotics. If they're needed, a doctor will choose the right one, the right dose and the right number of days.</p>
+      <p><strong>Please don't buy antibiotics over the counter in the meantime.</strong> Taking the wrong one can hide symptoms and help bacteria become resistant.</p>
+      ${childNote()}`;
+  } else {
+    const tips = helpTips().map((t) => `<li>${t}</li>`).join("");
+    html = `
+      <span class="badge badge-viral">Usually viral</span>
+      <p class="result-title">This sounds like something that usually gets better on its own</p>
+      <div class="big-no">
+        <div>
+          <strong>Antibiotics won't help with this.</strong>
+          <p>Most colds, coughs, sore throats and short fevers are caused by viruses. Antibiotics only work on bacteria.</p>
+        </div>
+      </div>
+      <p class="subhead">What usually helps</p>
+      <ul class="result-list good">${tips}</ul>
+      <p class="subhead">See a doctor if</p>
+      <ul class="result-list">
+        <li>a fever lasts 3 days or more</li>
+        <li>symptoms last more than a week, or get better then worse again</li>
+        <li>any of the warning signs from question 2 appear</li>
+      </ul>
+      ${childNote()}`;
+  }
+
+  html += `
+    <div class="actions" style="margin-top:22px">
+      <button class="back" data-act="restart">&larr; Start again</button>
+      <button class="btn btn-primary" data-go="quiz">Next: Myth or fact</button>
+    </div>`;
+
+  swap(stage, html, "fwd", () => {
+    stagger(stage, ".result-list li");
+    stage.querySelector('[data-act="restart"]').addEventListener("click", startCheck);
+  });
+}
+
+/* ---------- Myth or fact quiz ---------- */
+
+const quiz = [
+  {
+    text: "Antibiotics can cure a cold or the flu.",
+    answer: "myth",
+    why: "Colds and flu are caused by viruses. Antibiotics only kill bacteria, so they do nothing for a cold except add side effects and resistance.",
+    stat: "75% of Indians in a WHO survey believed antibiotics can treat colds and flu.",
+    src: "WHO, 2015",
+  },
+  {
+    text: "Antibiotics kill viruses as well as bacteria.",
+    answer: "myth",
+    why: "Antibiotics target parts of bacterial cells that viruses don't have. That's why they're useless against viral illnesses.",
+    stat: "82% of 16 and 17 year old students surveyed in Goa thought antibiotics kill viruses.",
+    src: "Almeida Santimano and Foxcroft, 2016",
+  },
+  {
+    text: "You can stop taking antibiotics as soon as you feel better.",
+    answer: "myth",
+    why: "Feeling better doesn't mean every bacterium is gone. Take antibiotics for exactly as long as your doctor says, unless your doctor tells you to stop.",
+    stat: "57% of the Goa students said they would stop their antibiotics once they felt better.",
+    src: "Almeida Santimano and Foxcroft, 2016",
+  },
+  {
+    text: "If a medicine strip has 'Rx' and a warning in a red box, it should only be sold with a prescription.",
+    answer: "fact",
+    why: "Antibiotics and other prescription-only medicines in India must carry Rx and a caution in a red box. The text is small, so it's easy to miss.",
+    stat: "India's Red Line campaign tried to make this easier to spot, but in a Kerala hospital study none of the 100 patients asked knew what the red line meant.",
+    src: "Mathew et al., 2022",
+  },
+  {
+    text: "If an antibiotic worked for one of your children, it's safe to give it to their sibling with the same symptoms.",
+    answer: "myth",
+    why: "Similar symptoms can have different causes, and the right dose depends on a child's weight. Each child needs to be checked by a doctor.",
+    stat: "A Pune pharmacist told me this is one of the most common reasons parents give when buying antibiotics for children without a prescription.",
+    src: "Interview with a pharmacist, 2026",
+  },
+  {
+    text: "It's hard to buy antibiotics in India without a prescription.",
+    answer: "myth",
+    why: "Antibiotics legally need a prescription, but the rule is often not followed at the pharmacy counter.",
+    stat: "2 out of 3 pharmacies in a Bangalore study sold antibiotics without a prescription, including for simple cold symptoms.",
+    src: "Shet et al., 2015",
+  },
+];
+
+let qIndex = 0;
+let score = 0;
+
+function startQuiz() {
+  qIndex = 0;
+  score = 0;
+  document.getElementById("quiz-stage").innerHTML = "";
+  renderQuestion("fwd");
+}
+
+function renderQuestion(dir) {
+  const stage = document.getElementById("quiz-stage");
+  const q = quiz[qIndex];
+  document.getElementById("quiz-progress").style.width = `${(qIndex / quiz.length) * 100}%`;
+
+  const html = `
+    <p class="step-count">Statement ${qIndex + 1} of ${quiz.length}</p>
+    <p class="statement">"${q.text}"</p>
+    <div class="verdicts">
+      <button class="verdict" data-v="myth">Myth</button>
+      <button class="verdict" data-v="fact">Fact</button>
+    </div>
+    <div class="reveal"><div><div class="reveal-inner"></div></div></div>
+    <div class="actions">
+      ${qIndex === 0 ? '<button class="back" data-go="home">&larr; Home</button>' : "<span></span>"}
+      <button class="btn btn-primary" data-act="next" hidden>${qIndex + 1 < quiz.length ? "Next statement" : "See my score"}</button>
+    </div>`;
+
+  swap(stage, html, dir, () => {
+    const buttons = stage.querySelectorAll(".verdict");
+    const next = stage.querySelector('[data-act="next"]');
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        const right = b.dataset.v === q.answer;
+        if (right) score++;
+        buttons.forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.v === q.answer) x.classList.add("is-right");
+          else if (x === b) x.classList.add("is-wrong");
+          else x.classList.add("is-faded");
+        });
+        const reveal = stage.querySelector(".reveal");
+        reveal.querySelector(".reveal-inner").innerHTML = `
+          <p class="reveal-head">${right ? "Correct." : "Not quite."} It's a ${q.answer}.</p>
+          <p>${q.why}</p>
+          <div class="reveal-stat">${q.stat}<small>${q.src}</small></div>`;
+        requestAnimationFrame(() => reveal.classList.add("is-open"));
+        next.hidden = false;
+        next.focus({ preventScroll: true });
+      })
+    );
+    next.addEventListener("click", () => {
+      qIndex++;
+      if (qIndex < quiz.length) renderQuestion("fwd");
+      else renderScore();
+    });
+  });
+}
+
+function renderScore() {
+  const stage = document.getElementById("quiz-stage");
+  document.getElementById("quiz-progress").style.width = "100%";
+  const total = quiz.length;
+  const r = 54;
+  const circ = 2 * Math.PI * r;
+  const message =
+    score === total
+      ? "Perfect score. You know more about antibiotics than most people. Share this with someone who doesn't."
+      : score >= total - 2
+      ? "Good going. A couple of these catch out most people, including students who study biology."
+      : "These myths are really common in India, which is exactly why antibiotic resistance is growing. Now you know.";
+
+  const html = `
+    <div class="center">
+      <svg class="score-ring" viewBox="0 0 140 140" aria-hidden="true">
+        <circle class="track" cx="70" cy="70" r="${r}" fill="none" stroke-width="12"/>
+        <circle class="fill" cx="70" cy="70" r="${r}" fill="none" stroke-width="12"
+          stroke-dasharray="${circ}" stroke-dashoffset="${circ}" transform="rotate(-90 70 70)"/>
+        <text x="70" y="80" text-anchor="middle">${score}/${total}</text>
+      </svg>
+      <p class="result-title">You got ${score} out of ${total}</p>
+      <p>${message}</p>
+      <div class="actions" style="margin-top:22px">
+        <button class="btn btn-ghost" data-act="again">Try again</button>
+        <button class="btn btn-primary" data-go="buy">Next: Before you buy</button>
+      </div>
+    </div>`;
+
+  swap(stage, html, "fwd", () => {
+    const fill = stage.querySelector(".fill");
+    setTimeout(() => {
+      fill.style.strokeDashoffset = circ * (1 - score / total);
+    }, motionOK ? 120 : 0);
+    stage.querySelector('[data-act="again"]').addEventListener("click", startQuiz);
+  });
+}
+
+/* ---------- Start ---------- */
+runCounters();
+updateNav("home");
+
+</script>
+</body>
+</html>
