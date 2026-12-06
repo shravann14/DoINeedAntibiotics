@@ -40,7 +40,7 @@
   --accent: #ff6b5c;
   --accent-strong: #ff6b5c;
   --accent-soft: #3a1f1d;
-  --red: #ff6b5c;
+  --red: #E0261B;
   --red-soft: #3a1f1d;
   --green: #5fd39a;
   --green-soft: #17322a;
@@ -79,7 +79,7 @@
   --accent: #2f80ed;
   --accent-strong: #1a62c7;
   --accent-soft: #e6f0fe;
-  --red: #d63a2f;
+  --red: #E0261B;
   --red-soft: #fcefed;
   --green: #17804d;
   --green-soft: #e3f4ea;
@@ -453,6 +453,11 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(2
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; }
 }
 
+/* Same red in both themes. On the dark background, red text on a dark
+   red tint is hard to read, so urgent badges and wrong answers use
+   solid red with white text there instead. */
+[data-theme="dark"] .badge-urgent { background: var(--red); color: #fff; }
+[data-theme="dark"] .verdict.is-wrong { background: var(--red); border-color: var(--red); color: #fff; }
 </style>
 </head>
 <body>
